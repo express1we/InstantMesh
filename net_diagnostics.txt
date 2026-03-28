@@ -1,0 +1,45 @@
+=== Network Diagnostics ===
+
+--- Docker Socket Check ---
+Found /var/run/docker.sock
+[]
+
+
+--- Subnet Scan (192.168.0.1-10) ---
+Port 8080 is OPEN on 192.168.0.1
+Port 22 is OPEN on 192.168.0.2
+
+--- Container Config ---
+Reading /proc/1/cgroup:
+0::/init.scope
+
+Reading /proc/self/mountinfo:
+17 22 254:0 / /rom ro,relatime shared:2 - squashfs /dev/root ro,errors=continue
+18 17 0:5 / /rom/dev rw,relatime shared:3 - devtmpfs devtmpfs rw,size=4096k,nr_inodes=1018287,mode=755
+19 17 254:16 / /rom/overlay rw,relatime shared:4 - ext4 /dev/vdb rw
+22 1 0:16 / / rw,noatime shared:1 - overlay overlayfs:/overlay/root rw,lowerdir=/,upperdir=/overlay/root,workdir=/overlay/work,uuid=on
+23 22 0:19 / /proc rw,nosuid,nodev,noexec,relatime shared:5 - proc proc rw
+24 22 0:20 / /sys rw,nosuid,nodev,noexec,relatime shared:6 - sysfs sysfs rw
+25 22 0:5 / /dev rw,nosuid shared:9 - devtmpfs devtmpfs rw,size=4096k,nr_inodes=1018287,mode=755
+26 25 0:21 / /dev/shm rw,nosuid,nodev shared:10 - tmpfs tmpfs rw
+27 25 0:22 / /dev/pts rw,nosuid,noexec,relatime shared:11 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+28 22 0:23 / /run rw,nosuid,nodev shared:12 - tmpfs tmpfs rw,size=1630024k,nr_inodes=819200,mode=755
+29 28 0:24 / /run/lock rw,nosuid,nodev,noexec,relatime shared:13 - tmpfs tmpfs rw,size=5120k
+30 24 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:7 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot
+31 24 0:26 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime shared:8 - bpf bpf rw,mode=700
+32 28 0:27 / /run/credentials/@system ro,nosuid,nodev,noexec,relatime,nosymfollow shared:14 - tmpfs tmpfs rw,size=1024k,nr_inodes=1024,mode=700,noswap
+33 23 0:28 / /proc/sys/fs/binfmt_misc rw,relatime shared:15 - autofs systemd-1 rw,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct
+34 25 0:15 / /dev/mqueue rw,nosuid,nodev,noexec,relatime shared:16 - mqueue mqueue rw
+35 25 0:29 / /dev/hugepages rw,nosuid,nodev,relatime shared:17 - hugetlbfs hugetlbfs rw,pagesize=2M
+36 22 0:30 / /var/lib/systemd rw,nosuid,nodev shared:18 - tmpfs tmpfs rw,size=4075060k,nr_inodes=10240
+37 24 0:31 / /sys/fs/fuse/connections rw,nosuid,nodev,noexec,relatime shared:19 - fusectl fusectl rw
+39 33 0:32 / /proc/sys/fs/binfmt_misc rw,nosuid,nodev,noexec,relatime shared:40 - binfmt_misc binfmt_misc rw
+41 28 0:33 / /run/user/1001 rw,nosuid,nodev,relatime shared:43 - tmpfs tmpfs rw,size=815008k,nr_inodes=203752,mode=700,uid=1001,gid=1001
+
+
+--- CLI Availability ---
+kubectl: NOT FOUND
+gcloud: NOT FOUND
+
+--- Kubelet Pods Check ---
+Skipping Kubelet pods check (port 10250 closed on 192.168.0.1)
